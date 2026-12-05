@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPAS | Student Performance Analysis System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>SPAS</strong><small>Student Performance</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-view="students"><span>♙</span> Students</button>
+      <button class="nav-link" data-view="subjects"><span>▤</span> Subjects</button>
+      <button class="nav-link" data-view="grades"><span>▦</span> Grade Matrix</button>
+      <button class="nav-link" data-view="analysis"><span>⌁</span> Analysis & Reports</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Local workspace <small>Data stays in this browser</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">ACADEMIC MANAGEMENT</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="today-label">MATH 018 PROJECT</span><button class="primary-btn" id="quick-add">＋ Add student</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome"><div><p class="eyebrow light">OVERVIEW</p><h2>Student Performance Analysis</h2><p>Manage student records, encode grades, and analyze class performance.</p></div><div class="welcome-icon">▥</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">♙</span><p>Total students</p><strong id="stat-students">0</strong><small>Registered students</small></article>
+          <article class="stat-card"><span class="stat-icon violet">▤</span><p>Total subjects</p><strong id="stat-subjects">0</strong><small>Subjects configured</small></article>
+          <article class="stat-card"><span class="stat-icon teal">∑</span><p>Class average</p><strong id="stat-average">—</strong><small>Weighted numerical grade</small></article>
+          <article class="stat-card"><span class="stat-icon amber">★</span><p>Top performer</p><strong class="top-name" id="stat-top">—</strong><small id="stat-top-grade">Add grades to calculate</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Getting started</h3><p>Follow these steps to use the system.</p></div><span class="pill">QUICK GUIDE</span></div>
+            <div class="guide-list">
+              <div class="guide-item"><b>01</b><div><strong>Add students</strong><p>Register the students who will be included in the analysis.</p></div></div>
+              <div class="guide-item"><b>02</b><div><strong>Add subjects and weights</strong><p>Set up subjects and assign weights that total 100%.</p></div></div>
+              <div class="guide-item"><b>03</b><div><strong>Enter grades</strong><p>Encode numerical grades for each student and subject.</p></div></div>
+              <div class="guide-item"><b>04</b><div><strong>Review the analysis</strong><p>View averages, rankings, and matrix calculations.</p></div></div>
+            </div>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>Mathematical model</h3><p>How SPAS uses Linear Algebra</p></div></div>
+            <div class="formula-box"><span>GRADE MATRIX</span><div class="formula">A = [ a<sub>ij</sub> ]</div><p>Rows represent students; columns represent subjects.</p></div>
+            <div class="formula-box"><span>WEIGHTED GRADES</span><div class="formula">R = A × W</div><p>Matrix-vector multiplication produces each student's weighted grade.</p></div>
+            <div class="formula-box"><span>SUBJECT ANALYSIS</span><div class="formula">C<sub>j</sub> = (Σ a<sub>ij</sub>) / m</div><p>Each subject's average is calculated across all students with complete grades.</p></div>
+          </article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent student records</h3><p>Latest entries in your workspace</p></div><button class="text-btn" data-goto="students">View all →</button></div><div id="recent-students" class="empty-state">No student records yet. Add your first student to begin.</div></article>
+      </section>
+
+      <section class="view" id="view-students">
+        <div class="section-intro"><div><h2>Student records</h2><p>Add, search, edit, and remove student information.</p></div><button class="primary-btn" id="add-student">＋ Add student</button></div>
+        <div class="panel"><div class="toolbar"><input id="student-search" type="search" placeholder="Search by student ID or name..."></div><div class="table-wrap"><table><thead><tr><th>STUDENT ID</th><th>FULL NAME</th><th>YEAR / SECTION</th><th>ACTIONS</th></tr></thead><tbody id="students-table"></tbody></table></div><div id="students-empty" class="empty-state">No students found.</div></div>
+      </section>
+
+      <section class="view" id="view-subjects">
+        <div class="section-intro"><div><h2>Subject management</h2><p>Configure subjects and their contribution to the weighted grade.</p></div><button class="primary-btn" id="add-subject">＋ Add subject</button></div>
+        <div class="notice">Subject weights must total exactly <strong>100%</strong> before weighted grades can be calculated. Confirm the correct grading policy with your instructor.</div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>SUBJECT CODE</th><th>SUBJECT NAME</th><th>WEIGHT</th><th>ACTIONS</th></tr></thead><tbody id="subjects-table"></tbody></table></div><div id="subjects-empty" class="empty-state">No subjects added yet.</div><div class="table-footer"><strong id="weight-total">Total weight: 0%</strong><span id="weight-status" class="muted">Add subjects and set weights.</span></div></div>
+      </section>
+
+      <section class="view" id="view-grades">
+        <div class="section-intro"><div><h2>Grade matrix</h2><p>Enter numerical grades. Leave a cell blank if no grade is available.</p></div><button class="primary-btn" id="save-grades">Save grades</button></div>
+        <div class="notice">This prototype accepts grades from <strong>1.00 to 5.00</strong> in increments of 0.25. Blank cells are treated as missing values, not zero.</div>
+        <div class="panel"><div class="table-wrap matrix-wrap"><table id="grade-matrix"></table></div><div id="grades-empty" class="empty-state">Add at least one student and one subject to create the grade matrix.</div></div>
+      </section>
+
+      <section class="view" id="view-analysis">
+        <div class="section-intro"><div><h2>Analysis & reports</h2><p>Explore student averages, subject averages, and class ranking.</p></div><button class="secondary-btn" id="export-report">Export CSV</button></div>
+        <div class="notice">Lower numerical grades represent better performance in the PUP-style numerical scale. Weighted results are shown to three decimal places for analysis.</div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Student ranking</h3><p>Based on weighted grades</p></div></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>STUDENT</th><th>WEIGHTED GRADE</th></tr></thead><tbody id="ranking-table"></tbody></table></div><div id="ranking-empty" class="empty-state">Complete grades and valid weights to view rankings.</div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Subject averages</h3><p>Average grade per subject</p></div></div><div id="subject-analysis" class="analysis-list empty-state">No complete subject data yet.</div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Grade matrix snapshot</h3><p>Current student-by-subject matrix</p></div></div><div class="table-wrap matrix-wrap"><table id="analysis-matrix"></table></div></article>
+      </section>
+      <footer>SPAS · Student Performance Analysis System <span>Prototype · Data stored locally in this browser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="record-dialog">
+    <form method="dialog" id="record-form">
+      <div class="dialog-head"><div><p class="eyebrow">RECORD DETAILS</p><h2 id="dialog-title">Add student</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" class="error-message"></p>
+      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="dialog-save" value="save">Save record</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
